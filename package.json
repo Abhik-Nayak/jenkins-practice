@@ -1,0 +1,8 @@
+{
+  "name": "jenkins-practice",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node hello.js",
+    "test": "node hello.js"
+  }
+}
