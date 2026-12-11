@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+    tools { maven 'maven3' }
+
+    stages {
+        stage('Build') {
+            steps {
+                dir('maven-app') { sh 'mvn -B clean compile' }
+            }
+        }
+        stage('Test') {
+            steps {
+                dir('maven-app') { sh 'mvn -B test' }
+            }
+            post {
+                always { junit 'maven-app/target/surefire-reports/*.xml' }
+            }
+        }
+        stage('Package') {
+            steps {
+                dir('maven-app') { sh 'mvn -B package -DskipTests' }
+            }
+        }
+    }
+    post {
+        success {
+            archiveArtifacts artifacts: 'maven-app/target/*.jar', fingerprint: true
+        }
+    }
+}
